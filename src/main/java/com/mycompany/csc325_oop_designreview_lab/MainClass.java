@@ -4,41 +4,49 @@
 
 package com.mycompany.csc325_oop_designreview_lab;
 
+import java.util.Scanner;
+
 /**
  *
  * @author MoaathAlrajab
  */
 public class MainClass {
 
- public static void main(String[] args) {
-		// ToDo 5: Fix the error
+	public static void main(String[] args) {
+		// ToDo 5 & 6: Fixed variable declarations and constructor calls.
+		// Create a Freshman: name = "James", age = 20, credits = 12
+		// (Freshman → Student → Human inheritance chain)
+		Freshman std1 = new Freshman("James", 20, 12);
 
-		// ToDo 6: Fix the constructor of the Student class
+		// Create a Senior: name = "John", age = 30, credits = 90
+		// Senior enforces >= 85 credits internally (ToDo 8)
+		Senior std2 = new Senior("John", 30, 90);
 
-                // Todo 7: Create two classes for Freshman and Senior 
+		// ToDo 12: Use Scanner to read each student's GPA from the user.
+		// setGpa() is inherited from Student and validates the 0.0–4.0 range.
 
-                // ToDo 8: The senior class should have a minimum of 85 credits  
+		Scanner scanner = new Scanner(System.in);
 
-		// ToDo 9: Add a toString method for the Student class
-		// ToDo 10: Add a toString method for the Freshman class
+		// Prompt for std1 (Freshman) GPA
+		System.out.print("Enter GPA for " + std1.getName() + " (Freshman): ");
+		double gpa1 = scanner.nextDouble();
+		std1.setGpa(gpa1);   // encapsulated setter on Student
 
-		Student std1= new Student("James", 20);
-                // ToDo 11: Add a toString method for the Senior class
+		// Prompt for std2 (Senior) GPA
+		System.out.print("Enter GPA for " + std2.getName() + " (Senior): ");
+		double gpa2 = scanner.nextDouble();
+		std2.setGpa(gpa2);   // same setter — polymorphic reuse
 
-		Freshman std1= new Student("James", 20, 12); // name, age, credits
+		scanner.close();
 
-                Senior std2 = new Student("John", 30, 90);
+		// Print output.
+		// System.out.println calls toString() on each object.
+		// Because toString() is overridden in both Freshman and Senior,
+		// Java dispatches to the correct version at runtime — this is
+		// runtime polymorphism (dynamic dispatch).
 
-		// ToDo 12: Set the gpa of the student using the scanner and user
-		// 			input and then print the output.
-
-		System.out.println(std1);
-
-                System.out.println(std2);
-
-		// ToDo 13: add comments and explain your code
-
+		System.out.println();          // blank line for readability
+		System.out.println(std1);      // calls Freshman.toString()   (ToDo 10)
+		System.out.println(std2);      // calls Senior.toString()     (ToDo 11)
 	}
-
 }
-
